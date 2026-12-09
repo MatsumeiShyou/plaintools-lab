@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src data:; frame-src 'none'; object-src 'none';">
+  <title>MaskVault Lite (Free Open-Core Trial) — 100% Offline Reversible Sanitizer &amp; Rehydration Workbench</title>
+  <style>:root {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --border: #273549;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #06b6d4;
+  --accent-hover: #0891b2;
+  --emerald: #10b981;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --danger: #ef4444;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.topbar {
+  background: #060a14;
+  border-bottom: 2px solid var(--accent);
+  padding: 14px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.brand-wrap h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.02em; color: #fff; }
+.subtitle { color: var(--muted); font-size: 12px; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.badge-pro { background: #0284c7; color: #fff; }
+.badge-lite { background: #d97706; color: #fff; }
+.badge-offline { background: var(--emerald-soft); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+
+.container { max-width: 1420px; margin: 0 auto; padding: 16px 20px 44px; }
+
+.banner {
+  background: rgba(6, 182, 212, 0.08);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.banner.warn {
+  background: var(--warn-soft);
+  border-color: rgba(245, 158, 11, 0.35);
+  border-left-color: var(--warn);
+  color: #fde68a;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 14px;
+}
+.stat-label { font-size: 11.5px; color: var(--muted); }
+.stat-value { font-size: 1.2rem; font-weight: 700; margin-top: 2px; color: #fff; }
+
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.tab-btn {
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab-btn.active { background: var(--accent); color: #06131f; border-color: var(--accent); }
+
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+.toolbar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--accent); color: #041520; border-color: var(--accent); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); color: #fff; }
+.btn-emerald { background: var(--emerald); color: #041d15; border-color: var(--emerald); }
+.btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+
+select, input[type="text"], input[type="password"] {
+  background: #0f172a;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 960px) { .split { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  padding: 10px 14px;
+  background: #0f172a;
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+textarea {
+  width: 100%;
+  min-height: 360px;
+  border: none;
+  background: #0d1424;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  resize: vertical;
+}
+textarea:focus { outline: none; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.card-body { padding: 14px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: #0f172a; color: var(--muted); font-size: 11.5px; }
+code.token-pill {
+  background: rgba(6, 182, 212, 0.16);
+  color: #67e8f9;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+.masked-val {
+  cursor: pointer;
+  color: var(--muted);
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+.footer {
+  margin-top: 24px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #06b6d4;
+  color: #041520;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  display: none;
+  z-index: 9999;
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <h1>MaskVault</h1>
+      <span id="edition-badge" class="badge badge-pro">PRO</span>
+      <span class="subtitle" data-i18n="subtitle">100% Offline Reversible Sanitizer &amp; Rehydration Workbench</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <span class="badge badge-offline" data-i18n="offlineBadge">100% Offline (CSP connect-src none)</span>
+      <button id="lang-toggle" type="button" class="btn btn-sm">日本語</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="banner">
+      <strong data-i18n="honestBannerTitle">Zero-Upload Guarantee &amp; Honest Scope:</strong>
+      <span data-i18n="honestBannerBody"></span>
+    </div>
+    <div id="lite-banner" class="banner warn" style="display:none;" data-i18n="liteBanner"></div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="statTokens">Unique Tokens in Session</div>
+        <div id="stat-tokens" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="statReplacements">Last Run Replacements</div>
+        <div id="stat-replacements" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="statSizeDelta">HAR / Size Optimization</div>
+        <div id="stat-size" class="stat-value">—</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="scrub" data-i18n="tabScrub">1. Sanitize (Scrub)</button>
+      <button type="button" class="tab-btn" data-tab="rehydrate" data-i18n="tabRehydrate">2. Restore (Rehydrate)</button>
+      <button type="button" class="tab-btn" data-tab="vault" data-i18n="tabVault">3. Vault &amp; Custom Rules</button>
+    </div>
+
+    <!-- Tab 1: Scrub -->
+    <section id="tab-scrub" class="tab-pane active">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <label for="format-select" style="font-weight:700;font-size:12px;" data-i18n="formatLabel">Format:</label>
+          <select id="format-select">
+            <option value="plain" data-i18n="fmtPlain">Plain Text / Logs / .env / Code</option>
+            <option value="json" data-i18n="fmtJson">JSON / JSONL (Pro)</option>
+            <option value="csv" data-i18n="fmtCsv">CSV / TSV (Pro)</option>
+            <option value="har" data-i18n="fmtHar">HAR 1.2 Deep Sanitize + Strip Noise (Pro)</option>
+          </select>
+          <label id="har-opt-wrap" style="display:none;align-items:center;gap:6px;font-size:12px;">
+            <input id="strip-noise-chk" type="checkbox" checked>
+            <span data-i18n="stripNoiseLabel">Strip static assets &amp; trackers</span>
+          </label>
+          <label class="btn btn-sm" style="margin:0;">
+            <span data-i18n="loadFileBtn">Load Local File</span>
+            <input id="file-input" type="file" style="display:none;">
+          </label>
+          <button id="btn-load-sample" type="button" class="btn btn-sm" data-i18n="loadSampleBtn">Load Sample Log</button>
+        </div>
+        <div class="toolbar-group">
+          <button id="btn-scrub" type="button" class="btn btn-primary" data-i18n="scrubBtn">Sanitize →</button>
+          <button id="btn-copy-out" type="button" class="btn btn-emerald" data-i18n="copyOutBtn">Copy Safe Output</button>
+          <button id="btn-download-out" type="button" class="btn" data-i18n="downloadOutBtn">Download Output</button>
+          <button id="btn-clear" type="button" class="btn btn-danger" data-i18n="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="panel">
+          <div class="panel-header" data-i18n="inputLabel">Original Sensitive Input</div>
+          <textarea id="scrub-input" data-i18n-ph="inputPlaceholder" spellcheck="false"></textarea>
+        </div>
+        <div class="panel">
+          <div class="panel-header" data-i18n="outputLabel">Safe Reversible Output</div>
+          <textarea id="scrub-output" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Rehydrate -->
+    <section id="tab-rehydrate" class="tab-pane">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <button id="btn-rehydrate" type="button" class="btn btn-primary" data-i18n="rehydrateBtn">Restore Tokens →</button>
+          <button id="btn-copy-restored" type="button" class="btn btn-emerald" data-i18n="copyRestoredBtn">Copy Restored Text</button>
+        </div>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <div class="panel-header" data-i18n="rehydrateInputLabel">Paste Masked Text / AI Reply</div>
+          <textarea id="rehydrate-input" spellcheck="false"></textarea>
+        </div>
+        <div class="panel">
+          <div class="panel-header" data-i18n="rehydrateOutputLabel">Restored Original Output</div>
+          <textarea id="rehydrate-output" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Vault & Custom Rules -->
+    <section id="tab-vault" class="tab-pane">
+      <div class="card">
+        <div class="panel-header" data-i18n="customAddTitle">Quick Add Custom Sensitive Term</div>
+        <div class="card-body" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="custom-term" type="text" style="min-width:260px;" data-i18n-ph="customTermPh">
+          <input id="custom-cat" type="text" style="width:160px;" value="COMPANY" data-i18n-ph="customCatPh">
+          <button id="btn-add-custom" type="button" class="btn btn-primary" data-i18n="customAddBtn">Add &amp; Re-Sanitize</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-header" data-i18n="vaultSaveTitle">Encrypted Session Vault (.mvault)</div>
+        <div class="card-body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input id="vault-passphrase" type="password" style="min-width:220px;" data-i18n-ph="vaultPassPh">
+          <button id="btn-vault-export" type="button" class="btn btn-primary" data-i18n="vaultExportBtn">Save Encrypted .mvault</button>
+          <label class="btn" style="margin:0;">
+            <span data-i18n="vaultImportBtn">Load .mvault</span>
+            <input id="vault-import-input" type="file" accept=".mvault,.json" style="display:none;">
+          </label>
+          <button id="btn-vault-reset" type="button" class="btn btn-danger" data-i18n="vaultResetBtn">Reset Session Tokens</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-header" data-i18n="mappingTableTitle">Active Token Mapping Table</div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colToken">Token</th>
+                <th data-i18n="colCat">Category</th>
+                <th data-i18n="colOrig">Original Value</th>
+                <th data-i18n="colCount">Hits</th>
+              </tr>
+            </thead>
+            <tbody id="mapping-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" data-i18n="disclaimer"></footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>globalThis.__MASKVAULT_EDITION__="LITE";</script>
+  <script>(function(){
+'use strict';
+/**
+ * 国際および日本固有の識別子チェックサム検算・構造検証・エントロピー計算モジュール
+ * 偽陽性（注文番号・通常ID等の誤検知）を抑えるため数学的検算を徹底する。
+ */
+
+/**
+ * クレジットカード番号の Luhn アルゴリズム検算を行う。
+ *
+ * @param {string} raw
+ * @returns {boolean}
+ */
+function isValidLuhn(raw) {
+  const digits = String(raw ?? '').replace(/[\s\-]/g, '');
+  if (!/^\d{13,19}$/.test(digits)) return false;
+  // 全桁同一（例: 0000000000000000）は除外
+  if (/^(\d)\1+$/.test(digits)) return false;
+
+  let sum = 0;
+  let shouldDouble = false;
+  for (let i = digits.length - 1; i >= 0; i -= 1) {
+    let d = Number(digits[i]);
+    if (shouldDouble) {
+      d *= 2;
+      if (d > 9) d -= 9;
+    }
+    sum += d;
+    shouldDouble = !shouldDouble;
+  }
+  return sum % 10 === 0;
+}
+
+/**
+ * 国際銀行口座番号（IBAN）の ISO 7064 Mod-97 検算を行う。
+ *
+ * @param {string} raw
+ * @returns {boolean}
+ */
+function isValidIban(raw) {
+  const cleaned = String(raw ?? '').replace(/\s+/g, '').toUpperCase();
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(cleaned)) return false;
+
+  const rearranged = cleaned.slice(4) + cleaned.slice(0, 4);
+  let remainder = 0;
+  for (let i = 0; i < rearranged.length; i += 1) {
+    const ch = rearranged[i];
+    const code = ch.charCodeAt(0);
+    const valStr = code >= 65 && code <= 90 ? String(code - 55) : ch;
+    for (let j = 0; j < valStr.length; j += 1) {
+      remainder = (remainder * 10 + Number(valStr[j])) % 97;
+    }
+  }
+  return remainder === 1;
+}
+
+/**
+ * 日本マイナンバー（個人番号12桁）の総務省令（平成26年総務省令第85号 第5条）に基づくチェックディジット検算。
+ * 重み（上位11桁を左から）: 6, 5, 4, 3, 2, 7, 6, 5, 4, 3, 2
+ * 余りが 0 または 1 のときは検査用数字 0、それ以外は 11 - 余り。
+ *
+ * @param {string} raw
+ * @returns {boolean}
+ */
+function isValidJapanMyNumber(raw) {
+  const digits = String(raw ?? '').replace(/[\s\-－ー]/g, '');
+  if (!/^\d{12}$/.test(digits)) return false;
+  if (/^(\d)\1+$/.test(digits)) return false;
+
+  const weights = [6, 5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
+  let sum = 0;
+  for (let i = 0; i < 11; i += 1) {
+    sum += Number(digits[i]) * weights[i];
+  }
+  const rem = sum % 11;
+  const expected = rem <= 1 ? 0 : 11 - rem;
+  return Number(digits[11]) === expected;
+}
+
+/**
+ * 日本法人番号（13桁）の国税庁公式チェックディジット（mod 9）検算。
+ *
+ * @param {string} raw
+ * @returns {boolean}
+ */
+function isValidJapanCorporateNumber(raw) {
+  const digits = String(raw ?? '').replace(/^[Tt]/, '').replace(/[\s\-－ー]/g, '');
+  if (!/^\d{13}$/.test(digits)) return false;
+  if (digits[0] === '0') return false;
+
+  let sum = 0;
+  for (let i = 0; i < 12; i += 1) {
+    const posFromRight = i + 1;
+    const digit = Number(digits[12 - i]);
+    sum += digit * (posFromRight % 2 === 1 ? 1 : 2);
+  }
+  const expected = 9 - (sum % 9);
+  return Number(digits[0]) === expected;
+}
+
+/**
+ * JWT（Header.Payload.Signature）の3セグメントBase64URL構造およびヘッダJSON妥当性を検証する。
+ *
+ * @param {string} token
+ * @returns {boolean}
+ */
+function isValidJwtStructure(token) {
+  const parts = String(token ?? '').split('.');
+  if (parts.length !== 3) return false;
+  if (parts.some((p) => p.length < 4 || !/^[A-Za-z0-9_-]+$/.test(p))) return false;
+  try {
+    const b64 = parts[0].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+    const jsonStr = typeof Buffer !== 'undefined'
+      ? Buffer.from(padded, 'base64').toString('utf8')
+      : atob(padded);
+    const parsed = JSON.parse(jsonStr);
+    return Boolean(parsed && typeof parsed === 'object' && ('alg' in parsed || 'typ' in parsed));
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 文字列の Shannon エントロピー（bits/char）を計算する。
+ *
+ * @param {string} str
+ * @returns {number}
+ */
+function calculateShannonEntropy(str) {
+  if (!str || str.length === 0) return 0;
+  /** @type {Map<string, number>} */
+  const counts = new Map();
+  for (let i = 0; i < str.length; i += 1) {
+    const ch = str[i];
+    counts.set(ch, (counts.get(ch) || 0) + 1);
+  }
+  let entropy = 0;
+  const len = str.length;
+  for (const count of counts.values()) {
+    const p = count / len;
+    entropy -= p * Math.log2(p);
+  }
+  return entropy;
+}
+
+
+/**
+ * シークレット（30種超）＋国際/日本PII＋コンテキスト連動エントロピー＋カスタム辞書の決定論的検出エンジン
+ */
+
+
+/**
+ * 決定論的検出ルール定義一覧（優先度順）
+ * groupIndex を指定した場合は、そのキャプチャグループのみを置換対象とする（例: キー名を保持し値だけ置換）。
+ */
+const BUILTIN_RULES = [
+  // 1. 秘密鍵 PEM ブロック
+  {
+    id: 'pem_private_key',
+    category: 'PRIVATE_KEY',
+    priority: 100,
+    regex: /-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----[\s\S]+?-----END (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----/g,
+  },
+  // 2. DB接続文字列の認証情報（ユーザー:パスワード部のみ置換しプロトコル・ホスト構造を保持）
+  {
+    id: 'db_connection_auth',
+    category: 'DB_CRED',
+    priority: 95,
+    regex: /\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|redis|rediss|amqp|mssql):\/\/([^/\s:@'"]+:[^/\s@'"]+)@/gi,
+    groupIndex: 1,
+  },
+  // 3. JWT トークン（構造検証付）
+  {
+    id: 'jwt_token',
+    category: 'JWT',
+    priority: 94,
+    regex: /\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g,
+    validate: (m) => isValidJwtStructure(m),
+  },
+  // 4. クラウド・SaaS 固有APIキー署名群
+  { id: 'aws_access_key', category: 'AWS_KEY', priority: 92, regex: /\b(?:AKIA|ASIA|AIDA|AROA)[0-9A-Z]{16}\b/g },
+  { id: 'github_pat', category: 'GITHUB_TOKEN', priority: 92, regex: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b/g },
+  { id: 'github_fine_pat', category: 'GITHUB_TOKEN', priority: 92, regex: /\bgithub_pat_[A-Za-z0-9_]{30,}\b/g },
+  { id: 'openai_key', category: 'OPENAI_KEY', priority: 92, regex: /\bsk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]{20,}\b/g },
+  { id: 'anthropic_key', category: 'ANTHROPIC_KEY', priority: 92, regex: /\bsk-ant-(?:api\d{2}-)?[A-Za-z0-9_-]{20,}\b/g },
+  { id: 'stripe_key', category: 'STRIPE_KEY', priority: 92, regex: /\b(?:sk|rk|pk)_(?:live|test)_[A-Za-z0-9]{16,}\b/g },
+  { id: 'stripe_webhook', category: 'STRIPE_SECRET', priority: 92, regex: /\bwhsec_[A-Za-z0-9]{20,}\b/g },
+  { id: 'slack_token', category: 'SLACK_TOKEN', priority: 92, regex: /\bxox(?:b|p|a|r|s)-[0-9A-Za-z-]{15,}\b/g },
+  { id: 'slack_webhook', category: 'SLACK_WEBHOOK', priority: 92, regex: /https:\/\/hooks\.slack\.com\/services\/T[A-Z0-9]+\/B[A-Z0-9]+\/[A-Za-z0-9]+/g },
+  { id: 'google_api_key', category: 'GCP_KEY', priority: 91, regex: /\bAIza[0-9A-Za-z_-]{35}\b/g },
+  { id: 'sendgrid_key', category: 'SENDGRID_KEY', priority: 91, regex: /\bSG\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{20,}\b/g },
+  { id: 'twilio_key', category: 'TWILIO_KEY', priority: 91, regex: /\bSK[0-9a-fA-F]{32}\b/g },
+  { id: 'npm_token', category: 'NPM_TOKEN', priority: 91, regex: /\bnpm_[A-Za-z0-9]{30,}\b/g },
+  { id: 'pypi_token', category: 'PYPI_TOKEN', priority: 91, regex: /\bpypi-AgEIcHlwaS5vcmc[A-Za-z0-9_-]{30,}\b/g },
+  { id: 'huggingface_token', category: 'HF_TOKEN', priority: 91, regex: /\bhf_[A-Za-z0-9]{24,}\b/g },
+  { id: 'cloudflare_token', category: 'CF_TOKEN', priority: 90, regex: /\b(?:v1\.0-)[A-Za-z0-9_-]{30,}\b/g },
+  { id: 'discord_webhook', category: 'DISCORD_WEBHOOK', priority: 90, regex: /https:\/\/(?:ptb\.|canary\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[A-Za-z0-9_-]+/g },
+  { id: 'supabase_key', category: 'SUPABASE_KEY', priority: 90, regex: /\bsbp_[a-f0-9]{32,}\b/g },
+  { id: 'linear_key', category: 'LINEAR_KEY', priority: 90, regex: /\blin_api_[A-Za-z0-9]{24,}\b/g },
+  { id: 'shopify_token', category: 'SHOPIFY_TOKEN', priority: 90, regex: /\b(?:shpat|shpca|shppa|shpss)_[a-fA-F0-9]{32}\b/g },
+  { id: 'mailgun_key', category: 'MAILGUN_KEY', priority: 90, regex: /\bkey-[0-9a-zA-Z]{32}\b/g },
+  { id: 'square_token', category: 'SQUARE_TOKEN', priority: 90, regex: /\bsq0(?:atp|csp)-[A-Za-z0-9_-]{20,}\b/g },
+  { id: 'datadog_key', category: 'DATADOG_KEY', priority: 89, regex: /\b(?:DD_API_KEY|DATADOG_API_KEY)\s*[:=]\s*['"]?([a-f0-9]{32})['"]?/gi, groupIndex: 1 },
+
+  // 5. Authorization Bearer / Basic ヘッダ値
+  {
+    id: 'bearer_token',
+    category: 'AUTH_TOKEN',
+    priority: 88,
+    regex: /\b(?:Bearer|Basic)\s+([A-Za-z0-9._~+/=-]{16,})/gi,
+    groupIndex: 1,
+  },
+
+  // 6. .env / 設定行のシークレット値（キー名は維持し値のみ置換）
+  {
+    id: 'env_secret_assignment',
+    category: 'SECRET',
+    priority: 85,
+    regex: /\b(?:[A-Z0-9_]*(?:SECRET|PASSWORD|PASSWD|PWD|TOKEN|API_KEY|APIKEY|ACCESS_KEY|PRIVATE_KEY|CLIENT_SECRET|SESSION_ID|COOKIE)[A-Z0-9_]*)\s*[:=]\s*['"]?([^\s'"#,;}{]{8,})['"]?/gi,
+    groupIndex: 1,
+    validate: (val) => {
+      // プレースホルダ・既にマスク済みトークン・単純単語は除外
+      if (/^\{\{[A-Z0-9_]+\}\}$/.test(val)) return false;
+      if (/^(?:true|false|null|undefined|none|changeme|your_.*|example.*|<.*>|\*+)$/i.test(val)) return false;
+      return calculateShannonEntropy(val) >= 2.6 || val.length >= 16;
+    },
+  },
+
+  // 7. メールアドレス
+  {
+    id: 'email',
+    category: 'EMAIL',
+    priority: 80,
+    regex: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,24}\b/g,
+  },
+
+  // 8. クレジットカード番号（Luhn検算必須で誤検知を劇的に削減）
+  {
+    id: 'credit_card',
+    category: 'CREDIT_CARD',
+    priority: 79,
+    regex: /\b(?:\d[ -]?){13,18}\d\b/g,
+    validate: (m) => {
+      const digits = m.replace(/[\s-]/g, '');
+      // 13〜16桁（Visa/MC/Amex/JCB/Diners）の標準プレフィックス＋Luhn検算
+      if (digits.length < 13 || digits.length > 16) return false;
+      if (!/^(?:4|5[1-5]|2[2-7]|3[47]|35|30|36|38|6011|65)/.test(digits)) return false;
+      return isValidLuhn(digits);
+    },
+  },
+
+  // 9. IBAN（ISO 7064 Mod-97検算必須）
+  {
+    id: 'iban',
+    category: 'IBAN',
+    priority: 78,
+    regex: /\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,4})?\b/g,
+    validate: (m) => isValidIban(m),
+  },
+
+  // 10. 日本インボイス番号 / 法人番号（国税庁公式チェックディジット検算）
+  {
+    id: 'jp_invoice_number',
+    category: 'JP_INVOICE',
+    priority: 77,
+    regex: /\bT\d{13}\b/g,
+    validate: (m) => isValidJapanCorporateNumber(m),
+  },
+
+  // 11. 日本マイナンバー（総務省令チェックディジット検算＋コンテキストまたはハイフン区切りで偽陽性抑制）
+  {
+    id: 'jp_my_number_contextual',
+    category: 'JP_MYNUMBER',
+    priority: 76,
+    regex: /(?:マイナンバー|個人番号|my\s*number)[^\d\n]{0,12}(\d{4}[\s\-]?\d{4}[\s\-]?\d{4})\b/gi,
+    groupIndex: 1,
+    validate: (m) => isValidJapanMyNumber(m),
+  },
+
+  // 12. 米国 SSN（形式厳密チェック）
+  {
+    id: 'us_ssn',
+    category: 'US_SSN',
+    priority: 75,
+    regex: /\b(?!000|666|9\d{2})\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b/g,
+  },
+
+  // 13. 日本の電話番号（携帯・固定・フリーダイヤル）
+  {
+    id: 'jp_phone',
+    category: 'PHONE',
+    priority: 72,
+    regex: /\b(?:0[5789]0-\d{4}-\d{4}|0\d{1,3}-\d{2,4}-\d{4}|\+81-[1-9]\d?-\d{3,4}-\d{4})\b/g,
+  },
+
+  // 14. 国際/北米電話番号
+  {
+    id: 'intl_phone',
+    category: 'PHONE',
+    priority: 71,
+    regex: /(?:\+\d{1,3}[\s.-]?\(?\d{2,4}\)?[\s.-]\d{3,4}[\s.-]\d{4}|\(\d{3}\)\s?\d{3}-\d{4})/g,
+  },
+
+  // 15. IPv4 アドレス（バージョン番号風や 0.0.0.0 / 127.0.0.1 の誤爆を抑制オプション可能）
+  {
+    id: 'ipv4',
+    category: 'IP_ADDR',
+    priority: 65,
+    regex: /\b(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\b/g,
+    validate: (m) => m !== '0.0.0.0' && m !== '127.0.0.1' && !/^255\.255\./.test(m),
+  },
+];
+
+/**
+ * 正規表現特殊文字をエスケープする。
+ *
+ * @param {string} s
+ */
+function escapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * テキスト内の検出スパン（start, end, category, value, ruleId）を収集し、
+ * 重複スパンを優先度・長さベースで解消して昇順ソート済み配列を返す。
+ *
+ * @param {string} text
+ * @param {{
+ *   disabledCategories?: Set<string> | string[],
+ *   customTerms?: Array<{ term: string, category?: string, caseSensitive?: boolean }>
+ * }} [options={}]
+ * @returns {Array<{ start: number, end: number, value: string, category: string, ruleId: string, priority: number }>}
+ */
+function detectSensitiveSpans(text, options = {}) {
+  const input = String(text ?? '');
+  if (!input) return [];
+
+  const disabled = options.disabledCategories instanceof Set
+    ? options.disabledCategories
+    : new Set(options.disabledCategories || []);
+
+  /** @type {Array<{ start: number, end: number, value: string, category: string, ruleId: string, priority: number }>} */
+  const rawMatches = [];
+
+  // 1. カスタム辞書（最高優先度: ユーザー明示指定）
+  const customTerms = options.customTerms || [];
+  for (let i = 0; i < customTerms.length; i += 1) {
+    const entry = customTerms[i];
+    const term = String(entry?.term ?? '').trim();
+    if (!term) continue;
+    const category = String(entry?.category || 'CUSTOM').toUpperCase().replace(/[^A-Z0-9_]/g, '_') || 'CUSTOM';
+    if (disabled.has(category)) continue;
+
+    const flags = entry.caseSensitive ? 'g' : 'gi';
+    const re = new RegExp(escapeRegex(term), flags);
+    let m;
+    while ((m = re.exec(input)) !== null) {
+      rawMatches.push({
+        start: m.index,
+        end: m.index + m[0].length,
+        value: m[0],
+        category,
+        ruleId: `custom_${i}`,
+        priority: 120,
+      });
+    }
+  }
+
+  // 2. 組み込み決定論的ルール群
+  for (const rule of BUILTIN_RULES) {
+    if (disabled.has(rule.category)) continue;
+    const re = new RegExp(rule.regex.source, rule.regex.flags);
+    let m;
+    while ((m = re.exec(input)) !== null) {
+      let targetValue = m[0];
+      let start = m.index;
+
+      if (rule.groupIndex && m[rule.groupIndex] !== undefined) {
+        targetValue = m[rule.groupIndex];
+        const relativeOffset = m[0].indexOf(targetValue);
+        if (relativeOffset < 0) continue;
+        start = m.index + relativeOffset;
+      }
+
+      if (!targetValue) continue;
+      // 既にマスク済みトークン {{...}} はスキップ
+      if (/^\{\{[A-Z0-9_]+_\d+\}\}$/.test(targetValue)) continue;
+
+      if (rule.validate && !rule.validate(targetValue)) {
+        continue;
+      }
+
+      rawMatches.push({
+        start,
+        end: start + targetValue.length,
+        value: targetValue,
+        category: rule.category,
+        ruleId: rule.id,
+        priority: rule.priority,
+      });
+    }
+  }
+
+  // 3. 重複スパン解消：優先度降順 → 長さ降順 → 開始位置昇順で貪欲選択
+  rawMatches.sort((a, b) => {
+    if (b.priority !== a.priority) return b.priority - a.priority;
+    const lenDiff = (b.end - b.start) - (a.end - a.start);
+    if (lenDiff !== 0) return lenDiff;
+    return a.start - b.start;
+  });
+
+  const accepted = [];
+  for (const cand of rawMatches) {
+    const overlaps = accepted.some((ex) => cand.start < ex.end && cand.end > ex.start);
+    if (!overlaps) {
+      accepted.push(cand);
+    }
+  }
+
+  accepted.sort((a, b) => a.start - b.start);
+  return accepted;
+}
+
+
+/**
+ * 可逆トークン化（Scrub）＆厳密復元（Rehydrate）セッションエンジン
+ * 同一の元値に対してセッション全体で常に同一トークン（例: {{EMAIL_1}}）を割り当てる。
+ */
+
+
+class MaskSession {
+  /**
+   * @param {{
+   *   valueToToken?: Record<string, string>,
+   *   tokenToValue?: Record<string, string>,
+   *   categoryCounters?: Record<string, number>,
+   *   tokenMeta?: Record<string, { category: string, ruleId: string, count: number }>
+   * }} [initialState]
+   */
+  constructor(initialState = {}) {
+    /** @type {Map<string, string>} */
+    this.valueToToken = new Map(Object.entries(initialState.valueToToken || {}));
+    /** @type {Map<string, string>} */
+    this.tokenToValue = new Map(Object.entries(initialState.tokenToValue || {}));
+    /** @type {Map<string, number>} */
+    this.categoryCounters = new Map(Object.entries(initialState.categoryCounters || {}));
+    /** @type {Map<string, { category: string, ruleId: string, count: number }>} */
+    this.tokenMeta = new Map(Object.entries(initialState.tokenMeta || {}));
+  }
+
+  /**
+   * 元の機密値に対応する一意かつ可逆なトークンを取得・新規発行する。
+   *
+   * @param {string} originalValue
+   * @param {string} category
+   * @param {string} [ruleId='manual']
+   * @returns {string}
+   */
+  getOrCreateToken(originalValue, category, ruleId = 'manual') {
+    const existing = this.valueToToken.get(originalValue);
+    if (existing) {
+      const meta = this.tokenMeta.get(existing);
+      if (meta) meta.count += 1;
+      return existing;
+    }
+
+    const cat = String(category || 'SECRET').toUpperCase().replace(/[^A-Z0-9_]/g, '_') || 'SECRET';
+    let nextNum = (this.categoryCounters.get(cat) || 0) + 1;
+    let token = `{{${cat}_${nextNum}}}`;
+    while (this.tokenToValue.has(token)) {
+      nextNum += 1;
+      token = `{{${cat}_${nextNum}}}`;
+    }
+
+    this.categoryCounters.set(cat, nextNum);
+    this.valueToToken.set(originalValue, token);
+    this.tokenToValue.set(token, originalValue);
+    this.tokenMeta.set(token, { category: cat, ruleId, count: 1 });
+    return token;
+  }
+
+  /**
+   * プレーンテキスト・ログ・.env・ソースコードを可逆トークン置換する。
+   *
+   * @param {string} text
+   * @param {{
+   *   disabledCategories?: Set<string> | string[],
+   *   customTerms?: Array<{ term: string, category?: string, caseSensitive?: boolean }>
+   * }} [options={}]
+   * @returns {{
+   *   sanitized: string,
+   *   matches: Array<{ start: number, end: number, value: string, token: string, category: string, ruleId: string }>
+   * }}
+   */
+  scrubText(text, options = {}) {
+    const input = String(text ?? '');
+    if (!input) return { sanitized: '', matches: [] };
+
+    const spans = detectSensitiveSpans(input, options);
+    if (spans.length === 0) {
+      return { sanitized: input, matches: [] };
+    }
+
+    const parts = [];
+    const matches = [];
+    let cursor = 0;
+
+    for (const span of spans) {
+      if (span.start > cursor) {
+        parts.push(input.slice(cursor, span.start));
+      }
+      const token = this.getOrCreateToken(span.value, span.category, span.ruleId);
+      parts.push(token);
+      matches.push({
+        start: span.start,
+        end: span.end,
+        value: span.value,
+        token,
+        category: span.category,
+        ruleId: span.ruleId,
+      });
+      cursor = span.end;
+    }
+
+    if (cursor < input.length) {
+      parts.push(input.slice(cursor));
+    }
+
+    return {
+      sanitized: parts.join(''),
+      matches,
+    };
+  }
+
+  /**
+   * LLMの回答やマスク済みデータ内のトークンを元の機密値へ正確に復元する。
+   * トークン長降順かつ厳密一致（正規表現リテラル置換＋関数渡しで$展開バグゼロ）により
+   * {{EMAIL_1}} と {{EMAIL_10}} の取り違えを構造的に防止する。
+   *
+   * @param {string} maskedText
+   * @returns {{ restored: string, restoredCount: number, unknownTokens: string[] }}
+   */
+  rehydrateText(maskedText) {
+    const input = String(maskedText ?? '');
+    if (!input || this.tokenToValue.size === 0) {
+      const unknown = Array.from(new Set(input.match(/\{\{[A-Z0-9_]+_\d+\}\}/g) || []));
+      return { restored: input, restoredCount: 0, unknownTokens: unknown };
+    }
+
+    let restoredCount = 0;
+    const unknownSet = new Set();
+
+    // {{CATEGORY_123}} 形式のトークンを一括走査（1パス置換により二重置換・部分一致バグを完全に防止）
+    const restored = input.replace(/\{\{[A-Z0-9_]+_\d+\}\}/g, (matchedToken) => {
+      if (this.tokenToValue.has(matchedToken)) {
+        restoredCount += 1;
+        return this.tokenToValue.get(matchedToken);
+      }
+      unknownSet.add(matchedToken);
+      return matchedToken;
+    });
+
+    return {
+      restored,
+      restoredCount,
+      unknownTokens: Array.from(unknownSet),
+    };
+  }
+
+  /**
+   * セッション内のマッピング一覧を返す。
+   */
+  listEntries() {
+    const list = [];
+    for (const [token, value] of this.tokenToValue.entries()) {
+      const meta = this.tokenMeta.get(token) || { category: 'UNKNOWN', ruleId: 'unknown', count: 1 };
+      list.push({
+        token,
+        value,
+        category: meta.category,
+        ruleId: meta.ruleId,
+        count: meta.count,
+      });
+    }
+    return list;
+  }
+
+  /**
+   * 暗号化Vault保存用のプレーンJSONオブジェクトへシリアライズする。
+   */
+  toJSON() {
+    return {
+      version: 1,
+      createdAt: new Date().toISOString(),
+      valueToToken: Object.fromEntries(this.valueToToken.entries()),
+      tokenToValue: Object.fromEntries(this.tokenToValue.entries()),
+      categoryCounters: Object.fromEntries(this.categoryCounters.entries()),
+      tokenMeta: Object.fromEntries(this.tokenMeta.entries()),
+    };
+  }
+
+  /**
+   * JSONオブジェクトから MaskSession を復元する。
+   *
+   * @param {any} data
+   */
+  static fromJSON(data) {
+    if (!data || typeof data !== 'object' || !data.tokenToValue) {
+      throw new Error('無効なVaultセッションデータです。');
+    }
+    return new MaskSession({
+      valueToToken: data.valueToToken,
+      tokenToValue: data.tokenToValue,
+      categoryCounters: data.categoryCounters,
+      tokenMeta: data.tokenMeta,
+    });
+  }
+}
+
+
+/**
+ * 英語・日本語の完全バイリンガルUI辞書
+ */
+
+const I18N = {
+  en: {
+    subtitle: '100% Offline Reversible Sanitizer & Rehydration Workbench',
+    offlineBadge: '100% Offline (CSP connect-src none)',
+    proBadge: 'PRO (Full Edition)',
+    liteBadge: 'LITE (Free Trial)',
+    honestBannerTitle: 'Zero-Upload Guarantee & Honest Scope:',
+    honestBannerBody: 'All detection, tokenization, HAR/JSON/CSV scrubbing, and AES-GCM vault encryption happen locally in your browser with network connections blocked by CSP. Note: MaskVault uses deterministic signatures, mathematical checksums (Luhn / IBAN / JP MyNumber / Corporate No.), and custom dictionaries—not cloud NER—so always review the highlighted output before sharing with an AI or external vendor.',
+    liteBanner: 'Free Trial (Lite): Up to 15,000 characters in Plain Text / .env mode. Upgrade to Pro for unlimited size, JSON/CSV/HAR deep sanitization & noise stripping, AES-256-GCM encrypted .mvault sessions, custom profiles, and the zero-dependency Node.js CLI.',
+    tabScrub: '1. Sanitize (Scrub)',
+    tabRehydrate: '2. Restore (Rehydrate)',
+    tabVault: '3. Vault & Custom Rules',
+    formatLabel: 'Format:',
+    fmtPlain: 'Plain Text / Logs / .env / Code',
+    fmtJson: 'JSON / JSONL (Pro)',
+    fmtCsv: 'CSV / TSV (Pro)',
+    fmtHar: 'HAR 1.2 Deep Sanitize + Strip Noise (Pro)',
+    stripNoiseLabel: 'Strip static assets & trackers (images/fonts/CSS/analytics)',
+    loadFileBtn: 'Load Local File',
+    loadSampleBtn: 'Try Sample Log (1-Click)',
+    scrubBtn: 'Sanitize →',
+    copyOutBtn: 'Copy Safe Output',
+    downloadOutBtn: 'Download Output',
+    clearBtn: 'Clear',
+    inputLabel: 'Original Sensitive Input (stays 100% local)',
+    outputLabel: 'Safe Reversible Output (ready for ChatGPT / Claude / Support)',
+    inputPlaceholder: 'Paste logs, .env, JSON, CSV, HAR, or load a file...',
+    rehydrateInputLabel: 'Paste Masked Text / AI Reply containing {{TOKENS}}',
+    rehydrateOutputLabel: 'Restored Original Output',
+    rehydrateBtn: 'Restore Tokens →',
+    copyRestoredBtn: 'Copy Restored Text',
+    statTokens: 'Unique Tokens in Session',
+    statReplacements: 'Last Run Replacements',
+    statSizeDelta: 'HAR / Size Optimization',
+    customAddTitle: 'Quick Add Custom Sensitive Term (Project / Client / Person Name)',
+    customTermPh: 'e.g. Acme Corp / Project Phoenix',
+    customCatPh: 'Category (e.g. COMPANY)',
+    customAddBtn: 'Add & Re-Sanitize',
+    vaultSaveTitle: 'Encrypted Session Vault (.mvault — AES-256-GCM + PBKDF2) [Pro]',
+    vaultPassPh: 'Passphrase (min 4 chars)',
+    vaultExportBtn: 'Save Encrypted .mvault',
+    vaultImportBtn: 'Load .mvault',
+    vaultResetBtn: 'Reset Session Tokens',
+    mappingTableTitle: 'Active Token Mapping Table (Local Memory Only)',
+    colToken: 'Token',
+    colCat: 'Category',
+    colOrig: 'Original Value (Click to reveal)',
+    colCount: 'Hits',
+    proOnlyToast: 'This feature is available in MaskVault Pro. Try Plain Text / .env mode in Lite!',
+    liteLimitToast: 'Lite trial limit: up to 15,000 characters. Upgrade to Pro for unlimited length.',
+    copiedToast: 'Copied to clipboard.',
+    scrubbedToast: 'Sanitized locally with zero network requests.',
+    rehydratedToast: 'Tokens restored accurately.',
+    vaultSavedToast: 'Encrypted .mvault session downloaded.',
+    vaultLoadedToast: 'Encrypted .mvault session restored.',
+    disclaimer: 'Security & Legal Notice: MaskVault is a local privacy-engineering aid. While deterministic rules and checksum validation eliminate common secret/PII leaks without cloud uploads, no automated rule engine can guarantee 100% detection of arbitrary contextual names. Always verify sanitized outputs before sending to third parties.',
+  },
+  ja: {
+    subtitle: '完全オフライン可逆サニタイザー＆復元ワークベンチ',
+    offlineBadge: '完全オフライン動作（CSP外部通信遮断済）',
+    proBadge: '完全版 (PRO)',
+    liteBadge: '無料体験版 (LITE)',
+    honestBannerTitle: '外部送信ゼロ保証と正直な仕様範囲:',
+    honestBannerBody: 'すべての検出・可逆置換・HAR/JSON/CSV処理・AES-GCM暗号化はブラウザ内で完結し、CSPによりネットワーク通信自体を遮断しています。なお、本ツールは決定論的ルール＋数学的チェックサム検算（Luhn / IBAN / マイナンバー / 法人番号）＋カスタム辞書方式のため、文脈依存の未知の一般人名等を100%自動検出するものではありません。送信前に必ず右側の出力を目視確認してください。',
+    liteBanner: '無料体験版（Lite）: プレーンテキスト／.env 形式で1回 15,000文字まで全検出・可逆復元をお試しいただけます。文字数無制限・JSON/CSV/HAR深層サニタイズ＆ノイズ軽量化・AES-256-GCM暗号化 .mvault 保存・Node.js CLI は完全版（Pro）でご利用いただけます。',
+    tabScrub: '1. マスク変換（Scrub）',
+    tabRehydrate: '2. 回答の復元（Rehydrate）',
+    tabVault: '3. 暗号化Vault＆カスタム辞書',
+    formatLabel: '入力形式:',
+    fmtPlain: 'プレーンテキスト / ログ / .env / コード',
+    fmtJson: 'JSON / JSONL 構造維持 (Pro)',
+    fmtCsv: 'CSV / TSV 列一貫置換 (Pro)',
+    fmtHar: 'HAR 1.2 深層サニタイズ＆軽量化 (Pro)',
+    stripNoiseLabel: '静的アセット・トラッカー（画像/フォント/CSS/解析）を自動除去',
+    loadFileBtn: 'ローカル読込',
+    loadSampleBtn: 'サンプルログで1クリック試用',
+    scrubBtn: '安全にマスク変換 →',
+    copyOutBtn: '出力をコピー',
+    downloadOutBtn: 'ファイル保存',
+    clearBtn: 'クリア',
+    inputLabel: '元の機密データ（ローカルメモリ内のみで処理）',
+    outputLabel: 'マスク済み安全出力（ChatGPT / Claude / サポートへそのまま貼付可）',
+    inputPlaceholder: '本番ログ、.env、JSON、CSV、HARを貼り付けるか、ファイルを読み込んでください...',
+    rehydrateInputLabel: 'AIの回答やマスク済みテキスト（{{TOKEN}}を含む文章）を貼り付け',
+    rehydrateOutputLabel: '元の機密値へ復元された出力',
+    rehydrateBtn: 'トークンを一括復元 →',
+    copyRestoredBtn: '復元結果をコピー',
+    statTokens: 'セッション内トークン数',
+    statReplacements: '直近の置換件数',
+    statSizeDelta: 'HAR / サイズ最適化',
+    customAddTitle: 'カスタム機密語句の1クリック追加（社名・案件名・担当者名など）',
+    customTermPh: '例: 株式会社〇〇 / Project Phoenix',
+    customCatPh: 'カテゴリ（例: COMPANY）',
+    customAddBtn: '辞書追加＆再変換',
+    vaultSaveTitle: '暗号化セッションVault（.mvault — AES-256-GCM + PBKDF2）[Pro]',
+    vaultPassPh: 'パスフレーズ（4文字以上）',
+    vaultExportBtn: '暗号化 .mvault を保存',
+    vaultImportBtn: '.mvault を読込復元',
+    vaultResetBtn: 'セッションを初期化',
+    mappingTableTitle: '現在のトークン対応表（ブラウザ内メモリのみ保持）',
+    colToken: 'トークン',
+    colCat: 'カテゴリ',
+    colOrig: '元の値（クリックで表示切替）',
+    colCount: '出現数',
+    proOnlyToast: 'この機能は完全版（MaskVault Pro）の機能です。無料版ではプレーンテキスト/.env形式をお試しください。',
+    liteLimitToast: '無料体験版は15,000文字まで対応しています。無制限利用は完全版（Pro）をご検討ください。',
+    copiedToast: 'クリップボードへコピーしました。',
+    scrubbedToast: '外部通信ゼロでローカル変換が完了しました。',
+    rehydratedToast: 'トークンを元の値へ復元しました。',
+    vaultSavedToast: 'AES-256-GCM暗号化 .mvault ファイルを保存しました。',
+    vaultLoadedToast: '暗号化 .mvault セッションを復元しました。',
+    disclaimer: 'セキュリティ・免責事項: MaskVault は決定論的ルールとチェックサム検算により一般的なシークレット・個人情報漏洩を防ぐローカル補助ツールですが、あらゆる未知の固有名詞の100%自動検出を保証するものではありません。外部AIや第三者へ送信する前に必ず出力結果をご自身で最終確認してください。',
+  },
+};
+
+
+/**
+ * MaskVault Lite（オープンコア無料体験版）専用UIロジック
+ *
+ * 第1回経営会議 決議2準拠:
+ * Pro専用モジュール（formats.js: HAR/JSON/CSV、crypto-vault.js: AES-GCM）を
+ * 一切 import せず物理的に分離することで、オープン公開時の透明性とPro版の価値を両立する。
+ */
+
+
+
+const LITE_CHAR_LIMIT = 15000;
+
+const state = {
+  lang: navigator.language?.toLowerCase().startsWith('ja') ? 'ja' : 'en',
+  session: new MaskSession(),
+  customTerms: [],
+  lastReplacements: 0,
+  lastSizeDelta: '—',
+};
+
+function t(key) {
+  return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => {
+    el.style.display = 'none';
+  }, 3400);
+}
+
+function downloadText(content, filename, mime = 'text/plain;charset=utf-8') {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const k = el.getAttribute('data-i18n');
+    if (k) el.textContent = t(k);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
+    const k = el.getAttribute('data-i18n-ph');
+    if (k) el.setAttribute('placeholder', t(k));
+  });
+
+  const edBadge = document.getElementById('edition-badge');
+  edBadge.textContent = t('liteBadge');
+  edBadge.className = 'badge badge-lite';
+  document.getElementById('lite-banner').style.display = 'block';
+  document.getElementById('lang-toggle').textContent = state.lang === 'en' ? '日本語' : 'English';
+}
+
+function renderStatsAndMapping() {
+  const entries = state.session.listEntries();
+  document.getElementById('stat-tokens').textContent = String(entries.length);
+  document.getElementById('stat-replacements').textContent = String(state.lastReplacements);
+  document.getElementById('stat-size').textContent = state.lastSizeDelta;
+
+  const tbody = document.getElementById('mapping-tbody');
+  tbody.textContent = '';
+  if (entries.length === 0) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 4;
+    td.style.textAlign = 'center';
+    td.style.color = '#94a3b8';
+    td.textContent = state.lang === 'ja' ? 'まだトークンは生成されていません。' : 'No tokens generated yet.';
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    return;
+  }
+
+  for (const e of entries) {
+    const tr = document.createElement('tr');
+    const tdTok = document.createElement('td');
+    const code = document.createElement('code');
+    code.className = 'token-pill';
+    code.textContent = e.token;
+    tdTok.appendChild(code);
+
+    const tdCat = document.createElement('td');
+    tdCat.textContent = e.category;
+
+    const tdVal = document.createElement('td');
+    const span = document.createElement('span');
+    span.className = 'masked-val';
+    const previewHidden = `${e.value.slice(0, 3)}***${e.value.length > 6 ? e.value.slice(-2) : ''}`;
+    span.textContent = previewHidden;
+    span.dataset.revealed = '0';
+    span.addEventListener('click', () => {
+      if (span.dataset.revealed === '0') {
+        span.textContent = e.value;
+        span.dataset.revealed = '1';
+      } else {
+        span.textContent = previewHidden;
+        span.dataset.revealed = '0';
+      }
+    });
+    tdVal.appendChild(span);
+
+    const tdCount = document.createElement('td');
+    tdCount.textContent = String(e.count);
+
+    tr.append(tdTok, tdCat, tdVal, tdCount);
+    tbody.appendChild(tr);
+  }
+}
+
+function runScrub() {
+  const inputEl = document.getElementById('scrub-input');
+  const outputEl = document.getElementById('scrub-output');
+  const format = document.getElementById('format-select').value;
+  const raw = inputEl.value;
+
+  if (!raw.trim()) {
+    outputEl.value = '';
+    return;
+  }
+
+  if (format !== 'plain') {
+    showToast(t('proOnlyToast'));
+    return;
+  }
+  if (raw.length > LITE_CHAR_LIMIT) {
+    showToast(t('liteLimitToast'));
+    return;
+  }
+
+  const res = state.session.scrubText(raw, { customTerms: state.customTerms });
+  outputEl.value = res.sanitized;
+  state.lastReplacements = res.matches.length;
+  state.lastSizeDelta = `${raw.length.toLocaleString()} chars`;
+  renderStatsAndMapping();
+  showToast(t('scrubbedToast'));
+}
+
+function setupEvents() {
+  document.getElementById('lang-toggle').addEventListener('click', () => {
+    state.lang = state.lang === 'en' ? 'ja' : 'en';
+    applyTranslations();
+    renderStatsAndMapping();
+  });
+
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === `tab-${target}`));
+    });
+  });
+
+  document.getElementById('file-input').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    document.getElementById('scrub-input').value = await file.text();
+    document.getElementById('format-select').value = 'plain';
+    e.target.value = '';
+    runScrub();
+  });
+
+  document.getElementById('btn-scrub').addEventListener('click', runScrub);
+
+  const sampleBtn = document.getElementById('btn-load-sample');
+  if (sampleBtn) {
+    sampleBtn.addEventListener('click', () => {
+      document.getElementById('format-select').value = 'plain';
+      document.getElementById('scrub-input').value = [
+        '# Sample Production Incident Log (100% Dummy Data)',
+        'AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE',
+        'STRIPE_KEY=sk_live_51H8xyz1234567890abcdef',
+        'DATABASE_URL=postgres://admin:dummy_pass_1234567890@db.internal:5432/app',
+        'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiYWxpY2UifQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c',
+        'Customer: alice@example-corp.io | Phone: 090-1234-5678 | JP Invoice: T8700110005901',
+        'マイナンバー: 1234-5678-9018 | Test Card (Luhn): 4242-4242-4242-4242',
+        'Safe Order ID (non-Luhn, kept intact): 4242424242424243',
+      ].join('\n');
+      runScrub();
+    });
+  }
+
+  document.getElementById('btn-copy-out').addEventListener('click', async () => {
+    const v = document.getElementById('scrub-output').value;
+    if (!v) return;
+    await navigator.clipboard.writeText(v);
+    showToast(t('copiedToast'));
+  });
+
+  document.getElementById('btn-download-out').addEventListener('click', () => {
+    const v = document.getElementById('scrub-output').value;
+    if (!v) return;
+    downloadText(v, 'maskvault_lite_safe.txt');
+  });
+
+  document.getElementById('btn-clear').addEventListener('click', () => {
+    document.getElementById('scrub-input').value = '';
+    document.getElementById('scrub-output').value = '';
+  });
+
+  document.getElementById('btn-rehydrate').addEventListener('click', () => {
+    const masked = document.getElementById('rehydrate-input').value;
+    const res = state.session.rehydrateText(masked);
+    document.getElementById('rehydrate-output').value = res.restored;
+    showToast(`${t('rehydratedToast')} (${res.restoredCount})`);
+  });
+
+  document.getElementById('btn-copy-restored').addEventListener('click', async () => {
+    const v = document.getElementById('rehydrate-output').value;
+    if (!v) return;
+    await navigator.clipboard.writeText(v);
+    showToast(t('copiedToast'));
+  });
+
+  document.getElementById('btn-add-custom').addEventListener('click', () => {
+    const termEl = document.getElementById('custom-term');
+    const catEl = document.getElementById('custom-cat');
+    const term = termEl.value.trim();
+    const category = catEl.value.trim() || 'CUSTOM';
+    if (!term) return;
+    state.customTerms.push({ term, category });
+    termEl.value = '';
+    if (document.getElementById('scrub-input').value.trim()) {
+      runScrub();
+    } else {
+      showToast(`Added custom term: ${term} (${category})`);
+    }
+  });
+
+  // Lite版には暗号化Vaultモジュールを物理同梱しないため案内のみ表示
+  document.getElementById('btn-vault-export').addEventListener('click', () => showToast(t('proOnlyToast')));
+  document.getElementById('vault-import-input').addEventListener('change', (e) => {
+    e.target.value = '';
+    showToast(t('proOnlyToast'));
+  });
+  document.getElementById('btn-vault-reset').addEventListener('click', () => {
+    state.session = new MaskSession();
+    state.lastReplacements = 0;
+    state.lastSizeDelta = '—';
+    renderStatsAndMapping();
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  applyTranslations();
+  setupEvents();
+  renderStatsAndMapping();
+});
+
+})();</script>
+</body>
+</html>
